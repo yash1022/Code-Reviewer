@@ -127,6 +127,20 @@
   font-size: 13px;
 }
 
+.repo-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.repo-action {
+  min-height: 40px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
 .pagination-controls-bottom {
   display: flex;
   justify-content: center;

@@ -2,7 +2,7 @@ import { Router } from 'express'
 import { githubCallback, githubLogin } from '../CONTROLLER/auth.Controller.js'
 import { authMiddleware } from '../MIDDLEWARE/auth.Middleware.js'
 import { asyncHandler } from '../UTILS/asyncHandler.Utils.js'
-import {rateLimiter} from '../MIDDLEWARE/aiRateLimiter.Middleware.js'
+import rateLimiter from '../MIDDLEWARE/rateLimiter.Middleware.js'
 
 const router = Router()
 

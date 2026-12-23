@@ -102,6 +102,8 @@ function ViewRepo() {
   const [treeItems, setTreeItems] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [preparing, setPreparing] = useState(false)
+  const [preparationMessage, setPreparationMessage] = useState('')
 
   const decodedOwner = owner ? decodeURIComponent(owner) : ''
   const decodedRepo = repo ? decodeURIComponent(repo) : ''
@@ -133,6 +135,27 @@ function ViewRepo() {
     fetchRepoTree()
   }, [decodedOwner, decodedRepo])
 
+  const handlePrepareRepo = async () => {
+    try {
+      setPreparing(true)
+      setPreparationMessage('')
+      setError('')
+
+      const result = await apiClient.post(
+        `features/repos/${encodeURIComponent(decodedOwner)}/${encodeURIComponent(decodedRepo)}/prepare`,
+      )
+
+      setPreparationMessage(result.data?.message || 'Repository prepared for review.')
+    } catch (requestError) {
+      setPreparationMessage('')
+      setError(
+        requestError.response?.data?.message || 'Failed to prepare repository for review.',
+      )
+    } finally {
+      setPreparing(false)
+    }
+  }
+
   const root = useMemo(() => createTree(treeItems), [treeItems])
   const rootChildren = sortNodes(root.children.values())
 
@@ -148,8 +171,19 @@ function ViewRepo() {
           <Link className="btn-secondary" to="/dashboard">
             Back to repos
           </Link>
+          <button
+            className="btn-primary"
+            type="button"
+            onClick={handlePrepareRepo}
+            disabled={preparing || loading || treeItems.length === 0}
+          >
+            {preparing ? 'Preparing repository...' : 'Prepare repo for review'}
+          </button>
         </header>
 
+        {preparationMessage && (
+          <p className="repo-tree-state repo-preparation-success">{preparationMessage}</p>
+        )}
         <section className="repo-tree-shell">
           {loading ? (
             <p className="repo-tree-state">Loading repository structure...</p>

@@ -10,12 +10,14 @@ import aiRoutes from './ROUTES/ai.routes.js'
 import connectDB from './DB/connectDB.js'
 import { errorHandler } from './MIDDLEWARE/errorHandler.Middleware.js'
 import {connectRedis} from './DB/connectRedis.js'
+import { connectQdrant } from './DB/connectQdrant.js'
 import iplogger from './MIDDLEWARE/iplogger.js'
 
 const app = express()
 
 await connectDB();
 await connectRedis();
+await connectQdrant();
 
 app.use(iplogger)
 app.use(express.json())

@@ -94,6 +94,14 @@
   color: #cbd5e1;
 }
 
+.repo-preparation-success {
+  margin-bottom: 18px;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 12px;
+  background: rgba(22, 101, 52, 0.18);
+  color: #bbf7d0;
+}
+
 @media (max-width: 700px) {
   .tree-row {
     grid-template-columns: 46px minmax(140px, 1fr);

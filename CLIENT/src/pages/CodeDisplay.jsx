@@ -110,7 +110,6 @@ function CodeDisplay() {
       const base64EncodedCode = fileMeta.content;
       const sha = fileMeta.sha;
       const filePath = fileMeta.path;
-      const repoName = fileMeta.repository?.name || decodedRepo;
 
       if(!base64EncodedCode || typeof base64EncodedCode !== 'string')
       {
@@ -123,6 +122,7 @@ function CodeDisplay() {
         base64EncodedCode,
         sha,
         filePath,
+        repoOwner: decodedOwner,
         repoName:decodedRepo
       })
       const parsedReview = parseReviewResponse(result.data?.review)

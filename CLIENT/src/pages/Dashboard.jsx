@@ -126,12 +126,14 @@ function Dashboard() {
               const repoPath = owner && repo.name
                 ? `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo.name)}`
                 : '/dashboard'
+              const repoDescriptionPath = owner && repo.name
+                ? `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo.name)}/description`
+                : '/dashboard'
 
               return (
-              <Link
+              <article
                 className="repo-card"
                 key={repo.id ?? repo.node_id ?? repo.full_name ?? repo.html_url}
-                to={repoPath}
               >
                 <div className="repo-title-row">
                   <div>
@@ -151,7 +153,16 @@ function Dashboard() {
                   <span>Created {formatDate(repo.created_at)}</span>
                   <span>ID: {repo.id}</span>
                 </div>
-              </Link>
+
+                <div className="repo-actions">
+                  <Link className="btn-primary repo-action" to={repoDescriptionPath}>
+                    View overview
+                  </Link>
+                  <Link className="btn-secondary repo-action" to={repoPath}>
+                    View files
+                  </Link>
+                </div>
+              </article>
               )
             })
           ) : (

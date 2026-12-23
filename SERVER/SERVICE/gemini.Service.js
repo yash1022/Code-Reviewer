@@ -41,6 +41,7 @@ IMPORTANT RULES:
 - Do not wrap the response in markdown.
 - Do not include \`\`\`json.
 - Do not include explanations outside the JSON response.
+- CURRENT FILE is the file being reviewed. RELATED REPOSITORY CONTEXT contains supporting snippets only; use it to identify cross-file issues and dependencies, but do not report the context snippets as the current file.
 
 Return the following JSON schema exactly:
 
@@ -140,7 +141,7 @@ HERE IS THE CODE:
 `
 
 
-export const codeReviewService = async(base64EncodedCode) => {
+export const codeReviewService = async(base64EncodedCode, retrievedChunks = []) => {
 
     if(!base64EncodedCode || typeof base64EncodedCode !== 'string')
     {
@@ -149,6 +150,20 @@ export const codeReviewService = async(base64EncodedCode) => {
 
     const decodeCode = Buffer.from(base64EncodedCode,'base64').toString('utf-8');
 
+    if (!Array.isArray(retrievedChunks)) {
+        throw new TypeError("RETRIEVED CHUNKS MUST BE AN ARRAY");
+    }
+
+    const context = retrievedChunks
+        .map((result, index) => {
+            const metadata = result.metadata ?? {};
+            const source = metadata.path ? `Source: ${metadata.path}` : "Source: indexed repository code";
+            return `--- Related snippet ${index + 1} (${source}) ---\n${result.chunk}`;
+        })
+        .join("\n\n");
+
+    const reviewInput = `CURRENT FILE:\n${decodeCode}\n\nRELATED REPOSITORY CONTEXT:\n${context || "No related repository context was found."}`;
+
     try
     {
 
@@ -156,7 +171,7 @@ export const codeReviewService = async(base64EncodedCode) => {
          model: "gemini-3.5-flash",
          contents:{
             role:'user',
-            parts:[{text:decodeCode}]
+            parts:[{text:reviewInput}]
          },
          config:{
              systemInstruction:prompt

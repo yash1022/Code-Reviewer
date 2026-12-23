@@ -88,6 +88,12 @@ export const githubCallback = async (req,res)=>{
 
     const user = await findUser(accessToken);
     const savedUser =  await saveUser(user,accessToken);
+
+    if(!savedUser)
+    {
+        throw new AppError("FAILED TO SAVE GITHUB USER", 500);
+    }
+
     const token  = generateToken(savedUser._id);
 
     res.cookie('accessToken',token,{
