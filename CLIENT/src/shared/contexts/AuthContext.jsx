@@ -21,7 +21,7 @@ export function AuthProvider({ children }) {
     setIsLoading(true);
     try {
        window.location.href =
-        "http://localhost:5000/api/auth/github";
+        "https://code-reviewer.duckdns.org/api/auth/github";
         
     } catch (error) {
       window.alert("Login failed. Please try again.");
